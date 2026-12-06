@@ -68,7 +68,8 @@ I checked the rendered frames: the gripper capsules slide along the blue rope an
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/lpecyna__SoftSlidingGym
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/lpecyna__SoftSlidingGym.git
+cd lpecyna__SoftSlidingGym
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/lpecyna__softslidinggym:demo .
 docker run --rm --name osrr_softsliding --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all \
   -v /tmp/ssg_out:/out osrr/lpecyna__softslidinggym:demo
