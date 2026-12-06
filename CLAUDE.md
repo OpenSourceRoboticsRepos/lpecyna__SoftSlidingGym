@@ -35,3 +35,10 @@ docker run --rm --name osrr_softsliding --gpus all -e NVIDIA_DRIVER_CAPABILITIES
 The default command `docker/demo/run_demo.sh` runs `docker/demo/rope_follow_demo.py`: generates fresh RopeFollow variations headless (EGL), rolls out a random policy and a scripted tactile-following P-controller, prints per-episode JSON (steps, return, farthest, outcome category as in the README table) and `[demo] RESULT: PASS|FAIL`, and writes GIFs, a PNG and `results.json` to `/out`. Env vars: `DEMO_EPISODES`, `DEMO_SEED`, `DEMO_IMG`, `DEMO_TIMEOUT`. A GPU is required (FleX is CUDA only; there is no CPU path).
 
 Note: `get_default_config()` samples stiffness/friction once per env construction, so all variations of one env instance share them (only the segment count 30-60 varies per variation).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/lpecyna__softslidinggym:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/lpecyna__softslidinggym:demo osrr/lpecyna__softslidinggym:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
